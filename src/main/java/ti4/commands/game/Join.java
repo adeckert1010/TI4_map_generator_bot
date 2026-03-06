@@ -8,6 +8,7 @@ import ti4.commands.GameStateSubcommand;
 import ti4.helpers.Constants;
 import ti4.map.Game;
 import ti4.message.MessageHelper;
+import ti4.service.user.AvoidPlayerService;
 
 public class Join extends GameStateSubcommand {
 
@@ -26,6 +27,8 @@ public class Join extends GameStateSubcommand {
             return;
         }
         game.addPlayer(user.getId(), user.getName());
+
+        AvoidPlayerService.checkAvoidList(game, user.getId(), event);
 
         MessageHelper.replyToMessage(event, getResponseMessage(game));
     }

@@ -44,9 +44,14 @@ public class UserSettings {
     private String takebackPref = "No Preference";
     private String metaPref = "No Preference";
     private String trackRecord = "";
+    private List<String> avoidPlayers;
 
     UserSettings(String userId) {
         this.userId = userId;
+    }
+
+    public List<String> getAvoidPlayers() {
+        return Objects.requireNonNullElse(avoidPlayers, Collections.emptyList());
     }
 
     public List<String> getPreferredColors() {

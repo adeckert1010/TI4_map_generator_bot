@@ -28,6 +28,7 @@ import ti4.message.MessageHelper;
 import ti4.message.logging.BotLogger;
 import ti4.message.logging.LogOrigin;
 import ti4.service.game.CreateGameService;
+import ti4.service.user.AvoidPlayerService;
 import ti4.settings.users.UserSettingsManager;
 import ti4.spring.jda.JdaService;
 import ti4.spring.service.statistics.AverageTurnTimeService;
@@ -378,6 +379,7 @@ public class CreateGameButtonHandler {
         Game game = CreateGameService.createGameChannels(
                 members, event, gameSillyName, gameName, gameOwner, categoryChannel);
         if (game != null) {
+            AvoidPlayerService.checkAvoidList(game, event.getUser().getId(), event);
             MessageHelper.sendMessageToEventChannel(event, "Message for posterity:\n\n" + buttonMsg);
             // TODO: We should be locking since we're saving? Maybe not here
             GameManager.save(game, "Created game channels");

@@ -205,7 +205,8 @@ public class EndGameService {
 
     private static void writeChronicle(Game game, GenericInteractionCreateEvent event, boolean publish) {
         String gameEndText = getGameEndText(game);
-        MessageHelper.sendMessageToChannel(event.getMessageChannel(), gameEndText);
+        MessageHelper.sendMessageToChannelWithButtons(
+                event.getMessageChannel(), gameEndText, List.of(Buttons.AVOID_PLAYERS));
         TextChannel summaryChannel = getGameSummaryChannel(game);
         if (!game.isFowMode()) {
             MapRenderPipeline.queue(game, event, DisplayType.all, fileUpload -> {

@@ -71,6 +71,7 @@ public class Buttons {
     public static final Button SHOW_DECKS = blue("offerDeckButtons", "Show Decks");
     public static final Button REFRESH_MAP = gray("showGameAgain", "Refresh Map");
     private static final Button PLAYER_INFO = green("gameInfoButtons", "Player Info");
+    public static final Button AVOID_PLAYERS = blue("avoidPlayers", "Avoid Players");
 
     public static final List<Button> REFRESH_INFO_BUTTONS = List.of(
             REFRESH_AC_INFO,

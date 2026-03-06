@@ -10,6 +10,7 @@ import ti4.helpers.Constants;
 import ti4.helpers.Helper;
 import ti4.map.Game;
 import ti4.message.MessageHelper;
+import ti4.service.user.AvoidPlayerService;
 
 class AddPlayer extends GameStateSubcommand {
 
@@ -37,6 +38,8 @@ class AddPlayer extends GameStateSubcommand {
         addExtraUser(event, game, Constants.PLAYER6);
         addExtraUser(event, game, Constants.PLAYER7);
         addExtraUser(event, game, Constants.PLAYER8);
+
+        AvoidPlayerService.checkAvoidList(game, event.getUser().getId(), event);
 
         Helper.fixGameChannelPermissions(event.getGuild(), game);
     }
