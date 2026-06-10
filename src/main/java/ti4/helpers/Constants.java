@@ -503,6 +503,7 @@ public final class Constants {
     public static final String USE_MAP_TEMPLATE = "use_map_template";
 
     // /custom command
+    public static final String START_DRAFT = "start_draft";
     public static final String CUSTOM = "custom";
 
     public static final String ADD_AGENDA_TO_GAME = "add_agenda_from_game";
